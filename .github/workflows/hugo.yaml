@@ -1,0 +1,29 @@
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Hugo
+        run: |
+          curl -sSfLo /tmp/hugo.tar.gz https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_linux-amd64.tar.gz
+          mkdir /tmp/hugo && tar -xzf /tmp/hugo.tar.gz -C /tmp/hugo
+      - run: /tmp/hugo/hugo --minify
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v5
