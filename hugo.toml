@@ -1,0 +1,14 @@
+baseURL = "https://themorningaftergame.com"
+locale = "en-us"
+title = "The Morning After"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  newsletter = "yourusername"
+  bluesky = "https://bsky.app/profile/morningaftergame.bsky.social"
+  twitter = "https://x.com/whokissedit"
+  tiktok = "https://www.tiktok.com/@morningaftergame"
+  instagram = "https://www.instagram.com/morningaftergame/"
+  pressKit = "https://drive.google.com/drive/folders/1pEMD7Hsn7KJYKB-ReAjQzWN12DSX3bZH?usp=drive_link"
+  contactEmail = "softcitygames@gmail.com"
+  pressEmail = "softcitygames@gmail.com"

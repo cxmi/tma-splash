@@ -1,0 +1,86 @@
+{{ define "main" }}
+{{ $isVideo := strings.HasSuffix (lower .Params.heroImage) ".mp4" }}
+<header class="hero" {{ if not $isVideo }}style="background-image: url('{{ .Params.heroImage | relURL }}')"{{ end }}>
+    {{ if $isVideo }}
+  <div class="hero-media">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="{{ .Params.heroImage | relURL }}" type="video/mp4">
+    </video>
+    {{ with .Params.heroLogo }}
+    <img class="hero-logo" src="{{ . | relURL }}" alt="{{ $.Site.Title }}">
+    {{ end }}
+  </div>
+  {{ end }}
+    <h1>{{ .Site.Title }}</h1><br>
+    <h2><i>a mystery game you'll be <br> thirsting to solve</i></h2>
+  </div>
+</header>
+
+<main>
+  {{ with .Params.trailerID }}
+  <section class="trailer">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}" title="Trailer"
+      allow="encrypted-media; picture-in-picture" allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
+  {{ end }}
+  
+
+      
+  <section class="about">{{ .Content }}</section>
+
+  <section class="whokissedit">
+     <h2><i>a <span style="text-decoration: line-through;">whodunnit</span> whokissedit</i></h2>
+     
+  </section>
+
+    {{ with resources.Match "screenshots/*.{jpg,jpeg,png,gif,webp,svg}" }}
+  <section>
+    <div class="carousel">
+      <button type="button" aria-label="Previous" data-dir="-1">&#8249;</button>
+      <div class="track">
+        {{ range . }}<a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" alt="Screenshot" loading="lazy"></a>{{ end }}
+      </div>
+      <button type="button" aria-label="Next" data-dir="1">&#8250;</button>
+    </div>
+  </section>
+  
+  {{ end }}
+
+    <center>    {{ with .Params.buttonLink }}<a class="button" href="{{ . }}" target="_blank">{{ $.Params.buttonText }}</a>{{ end }}
+</center>
+
+
+</main>
+
+<script>
+  document.querySelectorAll('.carousel').forEach(function (c) {
+    var track = c.querySelector('.track'), slides = track.querySelectorAll('a');
+    var dots = document.createElement('div');
+    dots.className = 'dots';
+    function go(i) { track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' }); }
+    slides.forEach(function (s, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Screenshot ' + (i + 1));
+      d.addEventListener('click', function () { go(i); });
+      dots.appendChild(d);
+    });
+    c.after(dots);
+    function mark() {
+      var step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+      var n = Math.round(track.scrollLeft / step);
+      dots.querySelectorAll('button').forEach(function (d, i) { d.classList.toggle('active', i === n); });
+    }
+        c.querySelectorAll('button[data-dir]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+        var n = Math.round(track.scrollLeft / step) + Number(b.dataset.dir);
+        go((n + slides.length) % slides.length);
+      });
+    });
+    track.addEventListener('scroll', mark);
+    mark();
+  });
+</script>
+{{ end }}

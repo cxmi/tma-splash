@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Morning After</title>
+  <meta name="description" content="A mystery game you&#39;ll be thirsting to solve">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&display=swap">  <link rel="stylesheet" href="/css/site.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+
+
+
+	<meta name="generator" content="Hugo 0.173.1">
+</head>
+<body>
+  
+
+<header class="hero" >
+    
+  <div class="hero-media">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="/images/splash-vid.mp4" type="video/mp4">
+    </video>
+    
+    <img class="hero-logo" src="/images/logo.png" alt="The Morning After">
+    
+  </div>
+  
+    <h1>The Morning After</h1><br>
+    <h2><i>a mystery game you'll be <br> thirsting to solve</i></h2>
+  </div>
+</header>
+
+<main>
+  
+  <section class="trailer">
+    <iframe src="https://www.youtube-nocookie.com/embed/xjMPx8wQ5jU" title="Trailer"
+      allow="encrypted-media; picture-in-picture" allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
+  
+  
+
+      
+  <section class="about"><h2 class="body" id="what-happened-last-night">What happened last night?</h2>
+<p>You and your ragtag group of friends were supposed to have a huge night out. But alas! You passed out early, missing the entire night of fun.</p>
+<p>Your friends, on the other hand, had themselves a wild night of partying, gambling, and, most of all, <em>smooching</em>.</p>
+<p>Now, it&rsquo;s the morning, and your friends are covered in kisses, and you have questions&hellip;</p>
+<h2 class="body" id="who-made-out-with-who">Who made out with who?</h2>
+<p>Dive into the photos of last night to deduce all the debauchery that went down! Explore scenes, inspect clues, and analyze audio logs to piece together who kissed who. </p>
+</section>
+
+  <section class="whokissedit">
+     <h2><i>a <span style="text-decoration: line-through;">whodunnit</span> whokissedit</i></h2>
+     
+  </section>
+
+    
+  <section>
+    <div class="carousel">
+      <button type="button" aria-label="Previous" data-dir="-1">&#8249;</button>
+      <div class="track">
+        <a href="/screenshots/screenshot1.png"><img src="/screenshots/screenshot1.png" alt="Screenshot" loading="lazy"></a><a href="/screenshots/screenshot12.png"><img src="/screenshots/screenshot12.png" alt="Screenshot" loading="lazy"></a><a href="/screenshots/screenshot22.png"><img src="/screenshots/screenshot22.png" alt="Screenshot" loading="lazy"></a><a href="/screenshots/screenshot3.png"><img src="/screenshots/screenshot3.png" alt="Screenshot" loading="lazy"></a><a href="/screenshots/screenshot4.png"><img src="/screenshots/screenshot4.png" alt="Screenshot" loading="lazy"></a><a href="/screenshots/screenshot5.png"><img src="/screenshots/screenshot5.png" alt="Screenshot" loading="lazy"></a><a href="/screenshots/screenshot7.png"><img src="/screenshots/screenshot7.png" alt="Screenshot" loading="lazy"></a><a href="/screenshots/screenshots6.png"><img src="/screenshots/screenshots6.png" alt="Screenshot" loading="lazy"></a>
+      </div>
+      <button type="button" aria-label="Next" data-dir="1">&#8250;</button>
+    </div>
+  </section>
+  
+  
+
+    <center>    <a class="button" href="https://drive.google.com/drive/folders/1pEMD7Hsn7KJYKB-ReAjQzWN12DSX3bZH?usp=drive_link" target="_blank">press kit</a>
+</center>
+
+
+</main>
+
+<script>
+  document.querySelectorAll('.carousel').forEach(function (c) {
+    var track = c.querySelector('.track'), slides = track.querySelectorAll('a');
+    var dots = document.createElement('div');
+    dots.className = 'dots';
+    function go(i) { track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' }); }
+    slides.forEach(function (s, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Screenshot ' + (i + 1));
+      d.addEventListener('click', function () { go(i); });
+      dots.appendChild(d);
+    });
+    c.after(dots);
+    function mark() {
+      var step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+      var n = Math.round(track.scrollLeft / step);
+      dots.querySelectorAll('button').forEach(function (d, i) { d.classList.toggle('active', i === n); });
+    }
+        c.querySelectorAll('button[data-dir]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+        var n = Math.round(track.scrollLeft / step) + Number(b.dataset.dir);
+        go((n + slides.length) % slides.length);
+      });
+    });
+    track.addEventListener('scroll', mark);
+    mark();
+  });
+</script>
+
+  <footer>
+  
+  <h2>News &amp; Updates</h2>
+  <p>Sign up for updates on The Morning After! <br>Like when we launch on Steam, release our demo, etc~</p>
+  <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/yourusername" method="post">
+    <input type="email" name="email" placeholder="zeke@himbo.com" aria-label="Email" required>
+    <button type="submit" class="button">Sign up</button>
+  </form>
+  
+
+  <div class="columns">
+    <div>
+      <h3>Social</h3>
+      <a href="https://bsky.app/profile/morningaftergame.bsky.social" target="_blank">Bluesky</a>
+      <a href="https://www.instagram.com/morningaftergame/" target="_blank">Instagram</a>
+      <a href="https://www.instagram.com/morningaftergame/" target="_blank">Twitter</a>
+      <a href="https://www.instagram.com/morningaftergame/" target="_blank">TikTok</a>
+    </div>
+    <div>
+      <h3>Press</h3>
+      <a href="https://drive.google.com/drive/folders/1pEMD7Hsn7KJYKB-ReAjQzWN12DSX3bZH?usp=drive_link" target="_blank">Press kit</a>
+      <a href="https://drive.google.com/file/d/1-ztgsytgLe0j8vJsYTIqXYAnbRC_Y5Px/view?usp=drive_link" target="_blank">One Pager</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="mailto:softcitygames@gmail.com">softcitygames@gmail.com</a>
+    </div>
+  </div>
+
+  <small>&copy; 2026 Soft City Games LLC</small>
+</footer>
+</body>
+</html>

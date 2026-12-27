@@ -1,0 +1,31 @@
+<footer>
+  {{ with site.Params.newsletter }}
+  <h2>News &amp; Updates</h2>
+  <p>Sign up for updates on The Morning After! <br>Like when we launch on Steam, release our demo, etc~</p>
+  <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}" method="post">
+    <input type="email" name="email" placeholder="zeke@himbo.com" aria-label="Email" required>
+    <button type="submit" class="button">Sign up</button>
+  </form>
+  {{ end }}
+
+  <div class="columns">
+    <div>
+      <h3>Social</h3>
+      <a href="{{ site.Params.bluesky }}" target="_blank">Bluesky</a>
+      <a href="{{ site.Params.instagram }}" target="_blank">Instagram</a>
+      <a href="{{ site.Params.instagram }}" target="_blank">Twitter</a>
+      <a href="{{ site.Params.instagram }}" target="_blank">TikTok</a>
+    </div>
+    <div>
+      <h3>Press</h3>
+      <a href="{{ site.Params.pressKit }}" target="_blank">Press kit</a>
+      <a href="https://drive.google.com/file/d/1-ztgsytgLe0j8vJsYTIqXYAnbRC_Y5Px/view?usp=drive_link" target="_blank">One Pager</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="mailto:{{ site.Params.contactEmail }}">{{ site.Params.contactEmail }}</a>
+    </div>
+  </div>
+
+  <small>&copy; {{ now.Year }} Soft City Games LLC</small>
+</footer>
