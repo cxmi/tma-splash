@@ -12,7 +12,7 @@
   --heading-font: "Archivo Black", sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--background); color: var(--text); font: 1.4rem/1.5 var(--font);  }
+body { margin: 0; background: var(--background); color: var(--text); font: 1.3rem/1.5 var(--font);  }
 .hero { min-height: var(--hero-height); display: flex; align-items: flex-end; justify-content: center; text-align: center; background-size: cover; background-position: center; }
 .hero-text { width: 100%; padding: 6rem 1rem 3rem; background: linear-gradient(transparent, var(--background)); }
 h1, h2 { line-height: 1.5; text-shadow: 0 0 8px var(--neon), 0 0 24px var(--neon); }

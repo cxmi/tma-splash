@@ -17,11 +17,11 @@ heroLogo: "images/logo.png"
 
 ## What happened last night? {.body}
 
-You and your ragtag group of friends were supposed to have a huge night out. But alas! You passed out early, missing the entire night of fun.
+Last night was supposed to be legendary. But oops! You passed out early and missed *everything*.
 
 Your friends, on the other hand, had themselves a wild night of partying, gambling, and, most of all, *smooching*.
  
-Now, it's the morning, and your friends are covered in kisses, and you have questions...
+Now, it's the morning, and everyone's covered in kisses, and you have questions...
 
 ## Who made out with who? {.body}
 
