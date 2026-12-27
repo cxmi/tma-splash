@@ -1,4 +1,4 @@
-baseURL = "https://themorningaftergame.com"
+baseURL = "https://themorningaftergame.com/"
 locale = "en-us"
 title = "The Morning After"
 disableKinds = ["taxonomy", "term", "RSS"]
